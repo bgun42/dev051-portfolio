@@ -1,17 +1,20 @@
-// 눈동자가 마우스를 따라가는 인터랙션
-const eyes = document.querySelectorAll('.hero__svg .eye');
-const MAX = 24; // 눈동자 이동 반경
-function look(x, y) {
-  eyes.forEach((eye) => {
-    const r = eye.getBoundingClientRect();
-    const dx = x - (r.left + r.width / 2);
-    const dy = y - (r.top + r.height / 2);
-    const a = Math.atan2(dy, dx);
-    const d = Math.min(MAX, Math.hypot(dx, dy) / 10);
-    eye.querySelector('.pupil').setAttribute('transform', `translate(${Math.cos(a) * d} ${Math.sin(a) * d})`);
-  });
+// 역할 문구 타이핑 교체 효과
+const roleEl = document.querySelector('.role__word');
+const roles = ['WEB DEVELOPER', 'SOFTWARE ENGINEER', 'UI CRAFTSMAN', 'PROBLEM SOLVER'];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (roleEl && !reduce) {
+  let i = 0, n = roles[0].length, deleting = true;
+  const tick = () => {
+    const word = roles[i];
+    n += deleting ? -1 : 1;
+    roleEl.textContent = word.slice(0, n);
+    let wait = deleting ? 40 : 80;
+    if (!deleting && n === word.length) { deleting = true; wait = 2200; }
+    else if (deleting && n === 0) { deleting = false; i = (i + 1) % roles.length; wait = 300; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 2600);
 }
-window.addEventListener('pointermove', (e) => look(e.clientX, e.clientY));
 
 // 스크롤 시 등장 애니메이션
 const io = new IntersectionObserver((entries) => {
