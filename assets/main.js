@@ -1,6 +1,6 @@
 // 역할 문구 타이핑 교체 효과
 const roleEl = document.querySelector('.role__word');
-const roles = ['WEB DEVELOPER', 'SOFTWARE ENGINEER', 'UI CRAFTSMAN', 'PROBLEM SOLVER'];
+const roles = ['AI AGENT TOOLMAKER', 'APP DEVELOPER', 'HARNESS ENGINEER', 'SYSTEM DESIGNER'];
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (roleEl && !reduce) {
   let i = 0, n = roles[0].length, deleting = true;
